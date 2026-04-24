@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "description": "Machine-readable visual semiotics conventions for the Drawing Reader. Each reading has a confidence level and one or more text variants to avoid repetition."
+  },
+
+  "weight": {
+    "strata": {
+      "heavy": {
+        "label": "Heavy / Primary",
+        "readings": [
+          {"condition": "percentage > 0.25", "confidence": "high", "texts": [
+            "The drawing commits a significant proportion of its marks to heavy weight — this is a drawing that knows what it considers primary.",
+            "Heavy marks dominate this drawing, suggesting a confident argument about structure or enclosure."
+          ]},
+          {"condition": "percentage < 0.08", "confidence": "medium", "texts": [
+            "Very few heavy marks are present — this drawing may be exploratory or provisional, or it may locate its argument in subtler registers.",
+            "The near-absence of heavy weight suggests the drawing is working in suggestion rather than assertion."
+          ]}
+        ]
+      },
+      "medium": {
+        "label": "Medium / Secondary",
+        "readings": [
+          {"condition": "percentage > 0.35", "confidence": "medium", "texts": [
+            "The drawing carries most of its information at medium weight — a considered, measured quality, neither asserting nor whispering.",
+            "Medium weight predominates, suggesting a drawing that describes rather than argues."
+          ]}
+        ]
+      },
+      "light": {
+        "label": "Light / Ambient",
+        "readings": [
+          {"condition": "percentage > 0.30", "confidence": "medium", "texts": [
+            "A significant presence of light marks creates a field of ambient context — there is more here than the primary argument.",
+            "Light marks are abundant, suggesting layered thinking: a rich background of context beneath the primary structure."
+          ]}
+        ]
+      },
+      "trace": {
+        "label": "Trace / Ghost",
+        "readings": [
+          {"condition": "percentage > 0.15", "confidence": "medium", "texts": [
+            "Traces and ghost marks are visible — this drawing retains evidence of its own construction. Earlier thinking persists beneath later marks.",
+            "The presence of trace marks suggests this drawing was not made in a single pass — it accumulated, and it shows its working."
+          ]},
+          {"condition": "percentage < 0.03", "confidence": "low", "texts": [
+            "Almost no trace marks are visible. This drawing either arrived cleanly at its current state, or earlier thinking has been erased.",
+            "The absence of ghost marks suggests a resolved, final-state drawing — or one that has been cleaned up."
+          ]}
+        ]
+      }
+    },
+    "ratios": [
+      {"condition": "heavy_to_light_ratio > 3.0", "confidence": "high", "texts": [
+        "Heavy marks far outweigh light ones — this is a drawing of certainty, committing to its argument with weight.",
+        "The ratio of heavy to light marks is pronounced: this drawing asserts rather than suggests."
+      ]},
+      {"condition": "heavy_to_light_ratio < 0.3", "confidence": "high", "texts": [
+        "Light marks far exceed heavy ones — this drawing operates primarily in suggestion, context, and ambiguity.",
+        "The dominance of light over heavy weight creates a drawing that reads as tentative, exploratory, or atmospheric."
+      ]},
+      {"condition": "trace_to_heavy_ratio > 1.0", "confidence": "medium", "texts": [
+        "There are more ghost marks than definitive ones — this drawing may still be in process, or it deliberately foregrounds its own construction history.",
+        "Trace marks exceed heavy marks, suggesting the drawing values its own process as much as its conclusion."
+      ]}
+    ]
+  },
+
+  "colour": {
+    "instruments": {
+      "black_graphite": {
+        "hue_range": null,
+        "saturation_max": 0.15,
+        "value_max": 0.35,
+        "label": "Black / graphite",
+        "readings": [
+          {"confidence": "high", "texts": [
+            "Black or graphite marks carry the primary structure — definitive, certain, load-bearing.",
+            "The black instrument is present, establishing the drawing's most committed marks."
+          ]}
+        ]
+      },
+      "red": {
+        "hue_range": [0, 20],
+        "saturation_min": 0.3,
+        "label": "Red pen",
+        "readings": [
+          {"confidence": "high", "texts": [
+            "Red pen marks are present — in drawing convention, red directs attention. It marks what matters, what is urgent, or what has been editorially selected.",
+            "The red instrument functions as accent: pointing, emphasising, or marking priority."
+          ]}
+        ]
+      },
+      "blue": {
+        "hue_range": [90, 140],
+        "saturation_min": 0.15,
+        "label": "Blue pencil / pen",
+        "readings": [
+          {"confidence": "high", "texts": [
+            "Blue marks suggest a measured, technical register — the instrument of precision, of the drafting pencil, of structural notation.",
+            "Blue functions as the contextual or technical layer — measured, certain in a different way than black."
+          ]}
+        ]
+      },
+      "brown_sepia": {
+        "hue_range": [20, 45],
+        "saturation_min": 0.2,
+        "label": "Brown / sepia",
+        "readings": [
+          {"confidence": "medium", "texts": [
+            "Brown or sepia marks introduce warmth and materiality — the instrument implies physical substance, earth, the hand-made.",
+            "The brown instrument carries the register of materiality: physical, warm, grounded."
+          ]}
+        ]
+      },
+      "green": {
+        "hue_range": [60, 90],
+        "saturation_min": 0.15,
+        "label": "Green",
+        "readings": [
+          {"confidence": "high", "texts": [
+            "Green marks typically indicate landscape, vegetation, or open space in architectural and urban drawing.",
+            "The green instrument is present — conventionally associated with the natural, the vegetated, or the open."
+          ]}
+        ]
+      },
+      "orange_rust": {
+        "hue_range": [15, 35],
+        "saturation_min": 0.4,
+        "label": "Orange / rust",
+        "readings": [
+          {"confidence": "medium", "texts": [
+            "Orange or rust marks function as editorial accent — used sparingly, they point at what the draughtsperson considers most important.",
+            "Rust-coloured marks appear selectively, suggesting the draughtsperson has identified specific elements for emphasis."
+          ]}
+        ]
+      }
+    },
+    "multi_instrument": [
+      {"condition": "cluster_count >= 3", "confidence": "high", "texts": [
+        "Multiple distinct instruments are present — this is a multi-register drawing. Each instrument colour carries a different kind of attention or knowledge. The drawing asks to be read layer by layer.",
+        "Three or more colour instruments are visible, suggesting the drawing was made in passes, each pass recording a different register of observation."
+      ]},
+      {"condition": "cluster_count == 2", "confidence": "medium", "texts": [
+        "Two instruments are visible — the drawing operates in two registers. One typically establishes structure; the other annotates, accents, or provides a secondary reading.",
+        "A two-instrument drawing usually establishes a dialogue between registers: one that describes and one that comments."
+      ]},
+      {"condition": "cluster_count == 1", "confidence": "high", "texts": [
+        "A single instrument is used throughout — hierarchy is carried entirely by weight and density rather than colour. This is a disciplined, unified drawing.",
+        "The drawing works in one instrument. All its arguments are made through weight, scale, and placement rather than colour differentiation."
+      ]}
+    ]
+  },
+
+  "density": {
+    "patterns": {
+      "centre_heavy": {
+        "condition": "centre_ratio > 1.5",
+        "confidence": "medium",
+        "texts": [
+          "Marks concentrate toward the centre — the drawing locates its primary argument centrally, with the periphery serving as context or frame.",
+          "The density gradient moves outward from a central focus, suggesting the subject of the drawing occupies its core."
+        ]
+      },
+      "edge_heavy": {
+        "condition": "centre_ratio < 0.6",
+        "confidence": "medium",
+        "texts": [
+          "Marks concentrate at the edges rather than the centre — the drawing may be describing a boundary, an enclosure, or a perimeter condition.",
+          "Edge-heavy density suggests the drawing's argument is about what contains or encloses, rather than what occupies the centre."
+        ]
+      },
+      "left_heavy": {
+        "condition": "left_right_ratio > 1.6",
+        "confidence": "low",
+        "texts": [
+          "Marks are denser on the left side of the drawing — this may reflect a reading direction, a compositional emphasis, or an unfinished state.",
+          "The left-heavy density distribution may indicate the drawing was worked from left to right, or that the primary subject sits on the left."
+        ]
+      },
+      "right_heavy": {
+        "condition": "left_right_ratio < 0.6",
+        "confidence": "low",
+        "texts": [
+          "The right side carries more marks — the drawing's weight shifts away from the conventional reading origin.",
+          "Right-heavy density may suggest a counter-compositional emphasis or a drawing that develops toward its conclusion on the right."
+        ]
+      },
+      "top_heavy": {
+        "condition": "top_bottom_ratio > 1.6",
+        "confidence": "low",
+        "texts": [
+          "Marks concentrate in the upper portion — in architectural drawing, this may indicate a section or elevation where the upper registers carry structure.",
+          "The top-heavy distribution may suggest a sky-oriented drawing, a sectional emphasis, or compositional weight toward the upper register."
+        ]
+      },
+      "bottom_heavy": {
+        "condition": "top_bottom_ratio < 0.6",
+        "confidence": "low",
+        "texts": [
+          "The lower portion carries more density — this drawing may be grounded, with the base or ground plane as primary subject.",
+          "Bottom-heavy density suggests the drawing is oriented toward the ground, the plan, or the foundational layer."
+        ]
+      },
+      "uniform": {
+        "condition": "uniformity > 0.75",
+        "confidence": "medium",
+        "texts": [
+          "Marks are distributed relatively evenly — this is a drawing that treats its subject as a field rather than a hierarchy. No single region is privileged.",
+          "The uniform distribution suggests an observational or documentary approach: the drawing records everything with equal attention."
+        ]
+      },
+      "clustered": {
+        "condition": "cluster_variance > 0.5",
+        "confidence": "medium",
+        "texts": [
+          "Marks cluster in distinct zones rather than distributing evenly — the drawing contains multiple foci, each receiving concentrated attention.",
+          "Clustered density suggests the drawing identifies specific sites of interest, with less-drawn zones between them."
+        ]
+      }
+    }
+  },
+
+  "direction": {
+    "dominant": {
+      "horizontal": {
+        "condition": "horizontal_ratio > 0.5",
+        "confidence": "medium",
+        "texts": [
+          "Horizontal marks predominate — the drawing reads as stable, grounded, and oriented to the plan or the horizon.",
+          "The dominant horizontal direction suggests calm, order, or a plan-like spatial logic."
+        ]
+      },
+      "vertical": {
+        "condition": "vertical_ratio > 0.5",
+        "confidence": "medium",
+        "texts": [
+          "Vertical marks predominate — the drawing reads as structural, aspirational, or section-oriented.",
+          "The vertical emphasis suggests the drawing is concerned with height, structure, or vertical organisation."
+        ]
+      },
+      "diagonal": {
+        "condition": "diagonal_ratio > 0.4",
+        "confidence": "medium",
+        "texts": [
+          "Diagonal marks are prominent — the drawing carries dynamic energy, movement, or tension.",
+          "Strong diagonals introduce instability and energy: this drawing is active, possibly argumentative or in motion."
+        ]
+      },
+      "mixed": {
+        "condition": "max_direction_ratio < 0.4",
+        "confidence": "low",
+        "texts": [
+          "No single direction dominates — the drawing operates in multiple orientations simultaneously, suggesting complexity or an observational rather than compositional approach.",
+          "The mixed directionality suggests this drawing records rather than composes: it follows its subject rather than imposing a grid."
+        ]
+      }
+    }
+  },
+
+  "anomaly": {
+    "readings": [
+      {"condition": "has_anomaly", "confidence": "medium", "texts": [
+        "A pattern anomaly has been detected — where a repeated rhythm breaks, the exception is often the most important element of the drawing.",
+        "The drawing establishes a regularity that is then disrupted. In visual semiotics, the anomaly typically carries the argument."
+      ]}
+    ]
+  },
+
+  "overall_mark_density": {
+    "sparse": {
+      "condition": "overall_density < 0.08",
+      "confidence": "medium",
+      "texts": [
+        "This is a sparse drawing — marks are economical, each one carrying significant weight by isolation. The undrawn regions are active: they are claims about what doesn't need to be drawn.",
+        "The sparse mark density suggests a drawing of deliberate restraint, where every mark must justify its presence."
+      ]
+    },
+    "moderate": {
+      "condition": "overall_density >= 0.08 AND overall_density < 0.30",
+      "confidence": "low",
+      "texts": [
+        "The drawing has a moderate density of marks — a balance between drawn and undrawn that allows both to do work.",
+        "Neither sparse nor dense, this drawing distributes its attention in a measured way."
+      ]
+    },
+    "dense": {
+      "condition": "overall_density >= 0.30",
+      "confidence": "medium",
+      "texts": [
+        "This is a dense drawing — marks accumulate across the surface, creating a rich, layered field. This often indicates extended observation, repeated returns, or a subject of high complexity.",
+        "The high mark density suggests either extended attention to the subject, or a drawing that refuses to leave things unrecorded."
+      ]
+    }
+  }
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawing Reader — IS6144</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&family=Architects+Daughter&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────── -->
+  <header id="top-bar">
+    <div class="left">
+      <h1>Drawing Reader</h1>
+      <span class="subtitle">IS6144 Portfolio</span>
+    </div>
+    <div class="right">
+      <button id="btn-open" class="btn-accent">Open Drawing</button>
+      <button id="btn-export" class="btn-secondary" disabled>Export PNG</button>
+      <button id="btn-export-zip" class="btn-secondary" disabled>Export Layers</button>
+    </div>
+    <input type="file" id="file-input" accept="image/*" hidden>
+  </header>
+
+  <!-- ── Main Three-Panel Layout ─────────────────────────────── -->
+  <main id="main">
+
+    <!-- Left: Layers Panel -->
+    <aside id="panel-layers">
+      <h2>Layers</h2>
+      <div id="layers-placeholder" class="placeholder-text">
+        Open a drawing to begin analysis
+      </div>
+      <div id="layers-content" class="hidden">
+        <div class="layer-group">
+          <h3>Weight</h3>
+          <div id="weight-layers"></div>
+        </div>
+        <div class="layer-group">
+          <h3>Colour Instruments</h3>
+          <div id="colour-layers"></div>
+        </div>
+        <div class="layer-group">
+          <h3>Density</h3>
+          <div id="density-layers"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Centre: Canvas -->
+    <section id="panel-canvas">
+      <div id="canvas-container">
+        <div id="image-stack">
+          <!-- Base image and layer images are added here dynamically -->
+        </div>
+        <svg id="annotation-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Arrow markers for each palette colour -->
+            <marker id="arrow-1a1a1a" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1a1a1a"/></marker>
+            <marker id="arrow-464646" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#464646"/></marker>
+            <marker id="arrow-1c2b4a" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#1c2b4a"/></marker>
+            <marker id="arrow-8b5a2b" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#8b5a2b"/></marker>
+            <marker id="arrow-c4622d" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#c4622d"/></marker>
+            <!-- Reverse arrows -->
+            <marker id="arrow-rev-1a1a1a" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="10 0, 0 3.5, 10 7" fill="#1a1a1a"/></marker>
+            <marker id="arrow-rev-464646" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="10 0, 0 3.5, 10 7" fill="#464646"/></marker>
+            <marker id="arrow-rev-1c2b4a" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="10 0, 0 3.5, 10 7" fill="#1c2b4a"/></marker>
+            <marker id="arrow-rev-8b5a2b" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="10 0, 0 3.5, 10 7" fill="#8b5a2b"/></marker>
+            <marker id="arrow-rev-c4622d" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="10 0, 0 3.5, 10 7" fill="#c4622d"/></marker>
+          </defs>
+        </svg>
+        <div id="canvas-placeholder" class="placeholder-text">
+          Drop a drawing here<br>or click Open Drawing
+        </div>
+      </div>
+      <div id="loading-bar" class="hidden">
+        <div id="loading-text">Analysing...</div>
+        <div id="loading-progress"><div id="loading-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- Right: Reading Panel -->
+    <aside id="panel-reading">
+      <h2>Reading</h2>
+      <div id="reading-placeholder" class="placeholder-text">
+        Analysis will appear here
+      </div>
+      <div id="reading-content" class="hidden">
+        <div class="reading-section">
+          <h3>What's going on in this drawing?</h3>
+          <div class="confidence-indicator" id="r-going-on-conf"></div>
+          <p id="r-going-on"></p>
+        </div>
+        <div class="reading-section">
+          <h3>What makes you say that?</h3>
+          <div id="r-say-that"></div>
+          <ul id="r-evidence"></ul>
+        </div>
+        <div class="reading-section">
+          <h3>What more can we find?</h3>
+          <p id="r-find-more"></p>
+        </div>
+        <div class="reading-section reading-section-all">
+          <h3>All observations</h3>
+          <div id="r-all-matches"></div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ── Bottom Toolbar ──────────────────────────────────────── -->
+  <footer id="toolbar">
+    <div class="tool-group">
+      <button class="tool-btn active" data-tool="select" title="Select & move annotations">
+        <span class="tool-icon">↖</span> Select
+      </button>
+      <button class="tool-btn" data-tool="text" title="Add text annotation">
+        <span class="tool-icon">A</span> Text
+      </button>
+      <button class="tool-btn" data-tool="line" title="Draw line annotation">
+        <span class="tool-icon">╱</span> Line
+      </button>
+    </div>
+
+    <div class="tool-group" id="text-options">
+      <select id="opt-font" title="Font">
+        <option value="IBM Plex Mono">Plex Mono</option>
+        <option value="DM Sans">DM Sans</option>
+        <option value="Source Serif 4">Source Serif</option>
+        <option value="Caveat">Caveat</option>
+        <option value="Architects Daughter">Architects Daughter</option>
+      </select>
+      <select id="opt-size" title="Size">
+        <option value="10">Small</option>
+        <option value="14" selected>Medium</option>
+        <option value="18">Large</option>
+        <option value="24">XL</option>
+      </select>
+      <button class="toggle-btn" id="opt-bold" title="Bold">B</button>
+      <button class="toggle-btn" id="opt-italic" title="Italic"><i>I</i></button>
+    </div>
+
+    <div class="tool-group hidden" id="line-options">
+      <select id="opt-line-type" title="Line type">
+        <option value="solid">Solid</option>
+        <option value="dashed">Dashed</option>
+        <option value="dotted">Dotted</option>
+      </select>
+      <select id="opt-line-width" title="Line weight">
+        <option value="1">Thin</option>
+        <option value="2" selected>Medium</option>
+        <option value="3">Thick</option>
+      </select>
+      <select id="opt-arrows" title="Arrows">
+        <option value="none">No arrows</option>
+        <option value="end">Arrow →</option>
+        <option value="start">Arrow ←</option>
+        <option value="both">Both ↔</option>
+      </select>
+    </div>
+
+    <div class="tool-group instrument-swatches">
+      <button class="swatch active" data-colour="#1a1a1a" title="Black — definitive" style="background:#1a1a1a"></button>
+      <button class="swatch" data-colour="#1c2b4a" title="Navy — technical" style="background:#1c2b4a"></button>
+      <button class="swatch" data-colour="#8b5a2b" title="Brown — material" style="background:#8b5a2b"></button>
+      <button class="swatch" data-colour="#464646" title="Grey — ambient" style="background:#464646"></button>
+      <button class="swatch" data-colour="#c4622d" title="Rust — accent" style="background:#c4622d"></button>
+    </div>
+
+    <div class="tool-group">
+      <button id="btn-clear-annotations" class="btn-small" title="Clear all annotations">Clear marks</button>
+    </div>
+  </footer>
+
+  <!-- ── Status Bar ──────────────────────────────────────────── -->
+  <div id="status-bar">
+    <span id="status-text">Ready — open a drawing to begin</span>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/canvas.js"></script>
+  <script src="/static/js/panels.js"></script>
+  <script src="/static/js/annotate.js"></script>
+</body>
+</html>
